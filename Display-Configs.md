@@ -12,6 +12,10 @@ There are different file types available on CANgage:
 
 This config shows data from the [Heated Steering Wheel Retrofit Controller](https://github.com/IndyJoeA/CANgage?tab=readme-ov-file#accessories). Four values are shown on the left and a Chart Widget displays the Temp (in yellow) and Setpoint (in gray).
 
+### Fonts
+Fonts used in this config:
+- [Lemon Milk](https://blog.marsnev.com/2017/03/font-lemonmilk.html)
+
 ### Downloads
 - [CANgage-TDS3L-HSW.zip](https://github.com/IndyJoeA/CANgage/files/13866887/CANgage-TDS3L-HSW.zip)
 - [CANgage-TDS3A-HSW.zip](https://github.com/IndyJoeA/CANgage/files/13866890/CANgage-TDS3A-HSW.zip)
