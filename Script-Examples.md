@@ -1,5 +1,5 @@
 ### Tile scrolling
-Here is an example of using the right scroll wheel on the Model 3's steering wheel to scroll through tiles on CANgage. The following Lua script will read the "ticks" from the scroll wheel, which indicates to the script that the wheel is being scrolled up or down, and then use that to increase or decrease the current page number and provide that as a variable that can be subscribed to by CANgage. 
+Here is an example of using the right scroll wheel on a Tesla's steering wheel to scroll through tiles on CANgage. The following Lua script will read the "ticks" from the scroll wheel, which indicates to the script that the wheel is being scrolled up or down, and then use that to increase or decrease the current page number and provide that as a variable that can be subscribed to by CANgage. 
 
 First, create the following Lua script on the CANserver:
 
@@ -92,3 +92,62 @@ end
 For this example, since the scrolling happens continuously, it's probably beneficial to turn off the scrolling animation:
 
 ![scroll_settings](https://github.com/IndyJoeA/CANgage/assets/29404417/0e083ef5-fb02-425c-ba72-e31428637f96)
+
+### Auto brightness
+This example will attempt to match the brightness of the CANgage display with a Tesla's center screen. The values in the Lua script can be tweaked to create different results by changing how the brightness is scaled.
+
+Add the following code anywhere in your Lua script on the CANserver:
+
+```lua
+if ((CANServer_getAnalysisVar("DisplayOn") == 0) and (CANServer_getAnalysisVar("UI_systemActive") == 1)) then
+    -- center screen is off, so set brightness to 0 which will turn off the CANgage display
+    CANServer_setVar("brightness", 0)
+else
+    -- center screen is on, so set brightness by converting Tesla's brightness values (5.5 to 100) to CANgage's (0 to 255)
+    CANServer_setVar("brightness", ((CANServer_getAnalysisVar("UI_displayBrightness") - 5.5) * 2.7))
+end
+```
+
+Then add the following Analysis Items to your CANserver:
+
+```json
+{
+	"n": "DisplayOn",
+	"bid": "-1",
+	"fid": 851,
+	"sb": 5,
+	"bl": 1,
+	"f": 1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"log": false,
+	"v": 3
+}
+{
+	"n": "UI_displayBrightness",
+	"bid": "-1",
+	"fid": 627,
+	"sb": 32,
+	"bl": 8,
+	"f": 0.5,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"log": false,
+	"v": 3
+}
+{
+	"n": "UI_systemActive",
+	"bid": "-1",
+	"fid": 851,
+	"sb": 8,
+	"bl": 1,
+	"f": 1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"log": false,
+	"v": 3
+}
+```
