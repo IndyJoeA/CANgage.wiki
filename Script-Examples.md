@@ -151,3 +151,7 @@ Then add the following Analysis Items to your CANserver:
 	"v": 3
 }
 ```
+
+Finally, configure CANgage with the Brightness Global Element setting:
+
+![brightness](https://github.com/IndyJoeA/CANgage/assets/29404417/af9fd9c3-d240-4175-8066-1597313c16d7)
